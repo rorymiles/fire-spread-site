@@ -2,7 +2,7 @@
 
 **Live site: https://rorymiles.github.io/fire-spread-site/**
 
-Click anywhere in Scotland to start a fire and watch how it would spread under different weather: today's 5-day
+Click anywhere in Scotland to select a potential ignition location and see how a fire could spread from it under different weather: today's 5-day
 forecast, the worst summer and dormant-season days of recent years, and the worst days of UKCP18 climate projections
 for 1981-2000, 2021-2040, 2041-2060 and 2061-2080. Fuel load and fuel type can be changed, and patches of fuel painted on.
 

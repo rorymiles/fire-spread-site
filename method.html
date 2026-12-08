@@ -41,10 +41,10 @@ it shows is indicative only. Do not use it to make operational, safety or land m
 trained fire behaviour judgement, local knowledge and official guidance.</p>
 </div>
 <div class="box">
-<p><b>In one paragraph.</b> When you drop a match, the tool works out how fast a surface fire would spread in every 50 m cell
+<p><b>In one paragraph.</b> When you select a potential ignition location, the tool works out how fast a surface fire would spread in every 50 m cell
 around it, from the fuel in that cell, the slope, the wind and the moisture of the fuel. It uses the Rothermel (1972) surface
 fire spread model, exactly as implemented in the US Forest Service <i>Behave</i> library, with published fuel models only.
-The fire then grows outwards from the match by the quickest route between cells. The weather comes from five kinds of
+The fire then grows outwards from the ignition location by the quickest route between cells. The weather comes from five kinds of
 scenario: today's Met Office forecast, the worst days of recent years, an average summer day, and the worst days of
 UKCP18 climate projections for four 20-year periods from 1981 to 2080.</p>
 </div>
@@ -144,7 +144,7 @@ Simard (1968) from temperature and humidity instead.</p>
 <p><b>Live fuel.</b> Live herb and woody moisture come from the Growing Season Index (GSI; Jolly et al. 2005) with the NFDRS version 4
 parameters: herb from 30 % to 250 % and woody from 60 % to 200 %, rising linearly with GSI above green-up at GSI&nbsp;0.2. The GSI uses a
 Scottish vapour pressure deficit brake (from the 75th to the 95th percentile of each cell's daily maximum VPD). Because the GSI has
-no skill outside the summer in Scotland, it is used only from May to September; from October to April live fuel is held at its
+no skill outside the growing season in Scotland, it is used only from May to September; from October to April live fuel is held at its
 dormant minimum (herb 30 %, woody 60 %).</p>
 <p><b>Through the day.</b> With "weather changes hour by hour" ticked, the run starts at the chosen hour and the conditions change
 every hour. Fine fuel moisture follows the hourly FFMC of Van Wagner (1977) (as in the Canadian cffdrs package), started at midnight
@@ -152,8 +152,8 @@ from the value that makes it equal the day's FFMC at 12:00 UTC. Wind speed scale
 hourly wind. Live fuel moisture is held for the day.</p>
 
 <h2 id="landscape">4. Spread across the landscape</h2>
-<p>The landscape is a grid of 50 m cells (British National Grid). The fire spreads from the match by minimum travel time
-(Finney 2002, the method of FlamMap): each cell's arrival time is the quickest route from the match, where crossing from one
+<p>The landscape is a grid of 50 m cells (British National Grid). The fire spreads from the ignition location by minimum travel time
+(Finney 2002, the method of FlamMap): each cell's arrival time is the quickest route from the ignition location, where crossing from one
 cell to the next takes the distance divided by the spread rate in that direction (section 1). Sixteen directions are used
 (the eight neighbours and the eight knight's moves); a knight's move needs both cells it passes between to be burnable, so a fire
 cannot jump a one-cell break diagonally. When the weather changes hour by hour, each cell uses the conditions of the hour the fire reaches it.</p>
@@ -167,8 +167,9 @@ head-fire value by Byram's relation (flame length &prop; intensity<sup>0.46</sup
 
 <h2 id="scenarios">5. Weather scenarios</h2>
 <p>Every scenario is a set of daily weather values (noon temperature, humidity and wind, FFMC, ISI and GSI) on a grid, and the tool
-uses the cell nearest the match. Two fire seasons are used throughout: the <b>dormant season</b> (October to April) with live fuel at
-its minimum, and <b>summer</b> (May to September) with live fuel from the GSI.</p>
+uses the cell nearest the ignition location. Two fire seasons are used throughout: the <b>dormant season</b> (October to April) with live fuel at
+its minimum, and the <b>growing season</b> (May to September) with live fuel from the GSI. The page starts on the season of today's date;
+the switch at the top of the scenario list changes it.</p>
 <table>
 <tr><th>Scenario</th><th>Source</th><th>Which day</th></tr>
 <tr><td>Forecast</td><td>The SFDRS fire danger forecast, from the latest Met Office UKV 2 km run (03 or 15 UTC), averaged to 0.1&deg;; updated every day</td><td>Each of the next 5 days; the page opens on the day with the highest median heath spread rate</td></tr>
