@@ -30,7 +30,7 @@ th{background:var(--bg);font-weight:600}
 </head>
 <body>
 <main>
-<nav class="top"><a href="./">&larr; Back to the Fire Spread Explorer</a></nav>
+<nav class="top"><a href="./">&larr; Back to the Fire Spread Explorer</a> · <a href="research.html">Research needs</a></nav>
 <h1>How the Fire Spread Explorer works</h1>
 <p class="lead">Method, data and climate sources. Research prototype from the University of Edinburgh (SEPAL project); not for operational use.</p>
 
@@ -104,6 +104,16 @@ the eccentricity of the ellipse.</p>
 and flame length follows Byram (1959):</p>
 <div class="eq">I = I<sub>R</sub> t<sub>r</sub> R / 60&nbsp;&nbsp;(Btu ft<sup>&minus;1</sup> s<sup>&minus;1</sup>);&nbsp;&nbsp;&nbsp;L<sub>f</sub> = 0.45 I<sup>0.46</sup>&nbsp;&nbsp;(ft)</div>
 <p>The flame-length classes follow the fire suppression interpretation of Andrews &amp; Rothermel (1982).</p>
+<h3>Fuel consumed</h3>
+<p>The heat released per unit area by the flaming front is the reaction intensity times the residence time,
+H<sub>A</sub> = I<sub>R</sub> t<sub>r</sub> (kJ/m<sup>2</sup>), and the fuel consumed in the flaming front is H<sub>A</sub> divided by the fuel's heat content
+(kg/m<sup>2</sup>). Smouldering and residual burning after the front has passed are not included.</p>
+<h3>Charts and the clock</h3>
+<p>Once an ignition location is selected, a clock on the map shows the time since ignition (and the time of day) as the fire grows.
+Under "show the science", <b>Charts: compare the scenarios</b> plots, for every scenario switched on: the head-fire rate of spread,
+fireline intensity, flame length and fuel consumed at the ignition location hour by hour (with each hour's weather); the area burnt over
+the run; and the share of the burnt area in each flame-length class (using the head-fire flame length of each burnt cell). The numbers
+can be downloaded as a CSV file. Like everything in the tool, they are indicative only.</p>
 
 <h2 id="fuels">2. Fuels and land cover</h2>
 <p>Only published fuel models are used; nothing is calibrated to Scottish fires.</p>

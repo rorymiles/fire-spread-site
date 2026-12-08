@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildfire danger and fire behaviour tools for Scotland: research needs (draft)</title>
+<style>
+*{box-sizing:border-box}
+html{background:#e8e8e8}
+body{margin:0;color:#000;font:15px/1.45 Arial,Helvetica,sans-serif}
+.page{max-width:820px;margin:24px auto;background:#fff;padding:0 56px 34px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.runhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #000;padding:20px 0 8px;margin-bottom:40px;font-size:14px}
+.runhead img{height:38px;width:auto}
+.runfoot{display:flex;justify-content:space-between;border-top:1px solid #000;margin-top:40px;padding-top:6px;font-size:12px}
+h1{font-size:31px;line-height:1.2;margin:0 0 22px;font-weight:700}
+.versions{margin:0 0 26px;line-height:1.5}
+.summary{border:1px solid #808080;background:#f2f2f2;padding:10px 16px 4px;margin:0 0 24px;font-size:14px}
+.summary h2{font-size:19px;margin:0 0 8px;border:0;padding:0}
+h2{font-size:21px;margin:30px 0 10px;font-weight:700}
+h2 .n{display:inline-block;min-width:44px}
+h3{font-size:16px;margin:20px 0 6px;font-weight:700}
+h3 .n{display:inline-block;min-width:44px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:26px}
+li{margin-bottom:5px}
+.caption{font-weight:700;font-size:14px;margin:16px 0 4px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:0 0 14px}
+table.t th,table.t td{border:1px solid #000;padding:5px 7px;vertical-align:top;text-align:left}
+table.t th{background:#e7e6e6;font-weight:700}
+table.t td.id{width:44px;font-weight:700;text-align:center}
+table.t td.need{width:28%;font-weight:700}
+.note{font-size:14px}
+.rec{border-left:4px solid #808080;background:#f7f7f7;padding:6px 12px;margin:4px 0 16px;font-weight:700}
+ul.refs{list-style:none;padding-left:0;font-size:14px}ul.refs li{padding-left:24px;text-indent:-24px}
+
+a{color:#0563c1}
+@media (max-width:700px){.page{margin:0;padding:0 16px 24px;box-shadow:none}.runhead img{height:28px}h1{font-size:25px}table.t td.need{width:auto}}
+@media print{
+  html{background:#fff}
+  .page{margin:0;padding:0;box-shadow:none;max-width:none}
+  @page{size:A4;margin:28mm 18mm 20mm}
+  .runhead{position:fixed;top:-20mm;left:0;right:0;margin:0;padding:0 0 6px}
+  .runfoot{position:fixed;bottom:-12mm;left:0;right:0;margin:0}
+  h2,h3,.caption{break-after:avoid}
+  tr,.rec{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="runhead"><span>Wildfire danger and fire behaviour tools: research needs</span><span>Research prototype: not for operational use</span></div>
+
+<h1>Wildfire danger and fire behaviour tools for Scotland: research needs</h1>
+<div class="versions">Version 0.2 &ndash; Draft for comment<br>Prof. Rory Hadden<br>University of Edinburgh<br>8 December 2026</div>
+
+<div class="summary">
+<h2>Summary</h2>
+<p>Scotland's wildfire threat is growing. The 2025 season was the most severe on record, with 241 wildfire incidents recorded by the
+Scottish Fire and Rescue Service (SFRS), including the largest wildfire ever recorded in the UK at Dava&ndash;Carrbridge (9,752 ha). The
+2026 Cairngorms fire confirmed that the escalation is continuing. Decisions on preparedness, land management and response increasingly
+need two kinds of information: <b>how dangerous conditions are</b> across the country in the days ahead, and <b>how a fire would
+behave</b> if it started in a particular place.</p>
+<p>Two open research prototypes, developed at the University of Edinburgh, show that both can be produced for Scotland:</p>
+<ul>
+<li>a <b>fire danger forecast</b>, issued automatically each day for five days ahead and calibrated against Scottish fires; and</li>
+<li>a <b>fire behaviour explorer</b>, which shows how a fire could spread from any location under today's forecast, recent extreme days
+and projected future climates.</li>
+</ul>
+<p>Both run reliably as prototypes. Neither is yet ready for operational use. The main obstacle is not software but evidence: how
+Scottish vegetation dries and greens up through the year, how much fuel there is and where, and how real Scottish fires have behaved.
+These gaps limit both tools in the same way, so closing them would improve both at once.</p>
+<p><b>Priority recommendations:</b></p>
+<ol>
+<li>Measure the moisture of key Scottish fuels through the year at a network of sites.</li>
+<li>Create an open national wildfire record, supported by a rapid post-fire assessment capability.</li>
+<li>Validate fire behaviour models against Scottish fires and experiments, starting with existing empirical models.</li>
+<li>Complete the calibration of the fire danger forecast and run a full season of verification in 2027.</li>
+<li>Assign a responsible agency and sustained funding so that the tools, and the expertise behind them, outlast any one project.</li>
+</ol>
+</div>
+
+<h2 class="pb"><span class="n">1.</span>Introduction</h2>
+<h3><span class="n">1.1.</span>Purpose</h3>
+<p>This document sets out the research needed before the two prototype tools could support operational decisions in Scotland. It is
+written for policy makers, funders and partner organisations, and explains, for each need, what is missing, why it matters and what
+would help. Recommendations are given at the end of each section and drawn together in Section 7.</p>
+
+<h3><span class="n">1.2.</span>Relationship to other work</h3>
+<p>This document expands on two of the research areas identified in the SEPAL Fellowship report <i>Wildfires in Scotland: research
+needs and policy issues</i> (Hadden, 2026): wildfire danger assessments and wildfire behaviour models. It is complementary to the Scottish
+Government's Strategic Action Plan on Wildfires (Scottish Government, 2026), which commits to improving the resilience of wildfire danger
+assessment, and to the Scottish Wildfire Forum's Integrated Fire Management Strategy (SWF, 2025). The broader research and policy
+needs set out in the Fellowship report, including impacts, fuel management, social dimensions and governance, are not repeated here
+except where they bear directly on the two tools.</p>
+
+<h3><span class="n">1.3.</span>How this document is organised</h3>
+<p>Section 2 gives the background. Section 3 describes the two tools and what they can and cannot do. Section 4 sets out the research
+needs common to both tools (needs C1&ndash;C5); Sections 5 and 6 set out the needs specific to the fire danger forecast (D1&ndash;D6) and the
+fire behaviour explorer (B1&ndash;B6). Section 7 lists the priority recommendations and Section 8 the caveats that apply throughout.</p>
+
+<h2><span class="n">2.</span>Background</h2>
+<h3><span class="n">2.1.</span>Fire danger and fire behaviour</h3>
+<p><b>Fire danger</b> describes how readily a fire could start and spread across a landscape on a given day. It is assessed at landscape
+scale from weather and fuel moisture, and is used for public communication, warnings and the positioning of resources. <b>Fire behaviour</b>
+describes what a particular fire would do: how fast it would spread, how intense it would be and how tall its flames would be. It is
+assessed at the scale of the fire line, metres to kilometres, and depends on the detail of the fuel, the terrain and the weather.</p>
+<p>The distinction matters for what each tool can be expected to deliver. A danger forecast can flag that conditions are serious across
+a region without saying how any single fire would behave. A behaviour model can estimate how a fire would spread from a given point,
+but only as well as its fuel, moisture and weather inputs allow. Fireline intensity is the measure that most directly determines whether
+a fire can be suppressed: above about 10,000 kW/m a fire is considered beyond the control of any suppression resource. Experimental fires
+in Scottish heather have reached about 15,300 kW/m, and flame lengths of up to 20 m were observed at Dava&ndash;Carrbridge (Hadden, 2026).</p>
+
+<h3><span class="n">2.2.</span>Why fuel moisture is central</h3>
+<p>Fuel moisture is the single most important control on whether vegetation will ignite and how fast fire will spread. Dead fine
+fuels, such as dead heather shoots, grass and litter, respond to humidity and wind within hours. Living vegetation usually holds more
+than its own dry weight in water and responds over weeks to drought, frost and the growing season. Peat and deep organic soils dry
+slowly but, once dry, can smoulder for weeks. Only fuel that is dry enough to burn is <i>available</i> to a fire, so the amount of
+vegetation on a landscape is not, on its own, a measure of risk.</p>
+
+<h3><span class="n">2.3.</span>Scotland's fire environment</h3>
+<p>About 92% of the area burned in Scottish wildfires is on mosaics of heather moorland, blanket bog and acid grassland (James Hutton
+Institute, 2023). These vegetation types have a limited global distribution and have been little studied in the international fire science
+literature, so models and thresholds developed elsewhere cannot simply be assumed to apply. Scottish fires are driven mainly by low humidity,
+wind and dry vegetation rather than by extreme heat, and occur in spring and, increasingly, in summer. Most are started by people.
+Land-use change, including reduced grazing, woodland expansion and peatland restoration, is changing the amount and continuity of fuel
+across the landscape.</p>
+
+<h2><span class="n">3.</span>The two prototype tools</h2>
+<h3><span class="n">3.1.</span>Fire danger forecast</h3>
+<p>The fire danger forecast is produced automatically every day by a small computer at the University. It downloads the latest weather
+forecasts from ECMWF and the Met Office, calculates the indices of the Canadian Fire Weather Index System (FFMC, ISI, DMC and DC) and a
+live-fuel index (the Growing Season Index, GSI, used in the US National Fire Danger Rating System), applies thresholds calibrated
+against Scottish fires and publishes maps, area summaries and an interactive page. The European Forest Fire Information System
+(EFFIS) is shown alongside for comparison.</p>
+<p>The thresholds were tested against 473 Scottish fires of 10 ha or more. In spring, an FFMC of 80 or more caught 75% of fires on
+13% of days; in summer, a live-fuel index of zero caught 78% of fires on 10% of days. Against the assessments issued by the Scottish
+Wildfire Forum, the forecast reached the same level on 88% (ECMWF) and 94% (Met Office UKV) of flagged area-days. The forecast is designed
+as a decision aid: a competent person reviews it before anything is issued. Automating the production of danger assessments addresses
+the single point of failure in the current arrangements identified in the Fellowship report and the Strategic Action Plan.</p>
+
+<h3><span class="n">3.2.</span>Fire behaviour explorer</h3>
+<p>The fire behaviour explorer lets a user select a potential ignition location anywhere in Scotland and see how a surface fire could
+spread from it over the following hours. It uses the Rothermel (1972) surface fire spread model, as implemented in the US Forest Service
+<i>Behave</i> library, with published fuel models only: the FireInSite UK fuel models and a published heather fuel model. Fuels are
+assigned from the NatureScot Habitat and Land Cover Map 2024 at 50 m resolution, with terrain from OS Terrain 50 and roads, tracks and
+rivers from OpenStreetMap acting as fuel breaks.</p>
+<p>Fire spread can be compared under several weather scenarios: today's forecast (fed daily from the fire danger forecast), the worst
+dormant-season and growing-season days of recent years, an average summer day, and the worst days of UKCP18 climate projections for
+1981&ndash;2000, 2021&ndash;2040, 2041&ndash;2060 and 2061&ndash;2080. Users can change fuel loads and fuel types and compare rate of spread,
+intensity, flame length and area burnt across scenarios.</p>
+
+<h3><span class="n">3.3.</span>What the tools can and cannot do</h3>
+<p class="caption">Table 1. What the two prototypes can and cannot currently tell a user</p>
+<table class="t">
+<thead><tr><th>Question</th><th>Fire danger forecast</th><th>Fire behaviour explorer</th></tr></thead><tbody>
+<tr><td class="need">How dangerous are conditions across Scotland over the next five days?</td><td>Yes, as a calibrated rating for review by a competent person</td><td>No</td></tr>
+<tr><td class="need">Where will fires start?</td><td>No: it rates conditions, not ignitions</td><td>No</td></tr>
+<tr><td class="need">How could a fire spread from this location?</td><td>No</td><td>Indicatively, for surface fires; not validated</td></tr>
+<tr><td class="need">How might fire behaviour change with climate?</td><td>Not yet (see D6)</td><td>Indicatively, for worst days under one emissions pathway</td></tr>
+<tr><td class="need">Would a firebreak or fuel treatment work?</td><td>No</td><td>Only as a rough illustration (see B4)</td></tr>
+</tbody></table>
+
+<h2 class="pb"><span class="n">4.</span>Research needs common to both tools</h2>
+
+<h3><span class="n">4.1.</span>C1 &ndash; Fuel moisture of Scottish vegetation</h3>
+<p>How heather, Molinia grassland, bog vegetation, moss and litter layers and peat dry, cure and green up through the year is largely
+unmeasured. Both tools currently rely on relationships developed elsewhere: the FFMC for dead fine fuels (Canada) and the GSI for live
+fuels (United States). The calibration found that the GSI added nothing in spring, when modelled green-up comes too early for Scottish
+moorland. In summer, the GSI can indicate live fuels too wet to burn on days when large fires did burn: at Dava&ndash;Carrbridge it
+suggested live moisture of about 130%, at which the heather model barely spreads. Winter desiccation of heather (Davies et al., 2011),
+strong landscape variation in fuel moisture (Little et al., 2024) and the role of heatwaves in drying UK fuels (Ivison et al., 2025)
+are known but not yet captured in either tool. Molinia-dominated grasslands in western Scotland have received particularly little attention.</p>
+<p class="rec">Recommendation: Commission a programme of field and laboratory work to measure live and dead fuel moisture of key Scottish
+vegetation types through the year, at a network of sites across Scotland, and use it to test and replace the borrowed moisture relationships
+in both tools.</p>
+
+<h3><span class="n">4.2.</span>C2 &ndash; What burns, where, and how much</h3>
+<p>Scotland has good open habitat maps, but no national fuel map recording how much fuel there is and how it is arranged (its height,
+density, continuity and the depth of moss, litter and peat beneath it). The fire behaviour explorer assigns fuel models to habitat classes
+by judgement, and the danger forecast applies one set of thresholds to all fuels. Fuel is changing as grazing falls, woodland is planted
+and peatlands are restored, so a fuel map would need to be updated regularly. Remote sensing offers a route to monitoring fuel load and
+vegetation condition at national scale.</p>
+<p class="rec">Recommendation: Develop an openly available fuel map of Scotland, linked to fuel models and updated from field
+survey and Earth observation, as shared infrastructure for danger assessment, behaviour modelling and land management.</p>
+
+<h3><span class="n">4.3.</span>C3 &ndash; Well-recorded fires</h3>
+<p>Both tools can only be calibrated and checked against fires that are well recorded. Many Scottish fire records give only an
+approximate date; few give a time of day, an ignition point, a mapped perimeter or the fuel that burned. As a result, the summer danger
+calibration rests on 16 fires in 11 independent weeks, and fire spread cannot yet be tested against observed growth. No formal system
+for post-fire investigation exists in Scotland, so the opportunity to learn what made each fire spread, and what stopped it, is largely
+lost (Hadden, 2026).</p>
+<p class="rec">Recommendation: Create an open national wildfire record (date and time, location, ignition point, mapped perimeter,
+fuel type and observed behaviour), supported by a rapid post-fire assessment team able to attend significant fires within 24&ndash;48
+hours and by systematic analysis of satellite burned-area data.</p>
+
+<h3><span class="n">4.4.</span>C4 &ndash; Weather at the scale of the fire</h3>
+<p>Forecast weather is averaged over grid cells of about 2 km (Met Office UKV) to 10 km (ECMWF). Valleys, ridges and coasts can differ
+markedly from the cell average, and model winds are smoother than those on an exposed slope; both fire danger and fire spread are very
+sensitive to wind and humidity. Both tools use daily noon values for their indices, while fires respond to conditions hour by hour.</p>
+<p class="rec">Recommendation: Evaluate forecast weather against observations at fire-prone upland sites, and develop methods to
+represent local wind and humidity, and their daily cycle, in both tools.</p>
+
+<h3><span class="n">4.5.</span>C5 &ndash; Verification and sustained capability</h3>
+<p>Neither tool has been through a full season of systematic verification against fires and expert assessments; this is planned for
+2027. Both are maintained by a small research team, so their long-term value depends on a responsible owner and on people with the
+skills to run, check and improve them. Both are built openly, on published science and open data, so that others can inspect and
+extend them, but openness alone does not provide continuity.</p>
+<p class="rec">Recommendation: Run a full season of verification in 2027, and identify a responsible agency, with sustained funding and
+expertise, to own the tools and the data behind them.</p>
+
+<h2><span class="n">5.</span>Research needs specific to the fire danger forecast</h2>
+<p class="caption">Table 2. Research needs specific to the fire danger forecast</p>
+<table class="t">
+<thead><tr><th>ID</th><th>Research need</th><th>What is missing and why it matters</th></tr></thead><tbody>
+<tr><td class="id">D1</td><td class="need">Complete the calibration</td><td>The deep-drying indices (DMC and DC), which indicate how much fuel could burn and whether fires may smoulder or rekindle, still use placeholder bands. The summer thresholds rest on few fires and need more data.</td></tr>
+<tr><td class="id">D2</td><td class="need">Fuel-specific thresholds</td><td>One set of bands is applied to all fuels. Grass, woodland and arable land may reach fire-prone conditions at different index values from heather moorland; whether separate thresholds would improve the forecast needs testing.</td></tr>
+<tr><td class="id">D3</td><td class="need">Winter and early spring</td><td>The indices do not represent live-fuel dryness in winter and early spring, when frost, snow cover and dormant vegetation matter most. A winter signal, with snow and frost as possible inputs, needs to be tested.</td></tr>
+<tr><td class="id">D4</td><td class="need">Warnings and communication</td><td>Who issues warnings, through which channels, and how danger classes map to warning tiers needs to be agreed and verified. The Strategic Action Plan points to warning systems analogous to those for floods and storms.</td></tr>
+<tr><td class="id">D5</td><td class="need">Hourly danger</td><td>Technically feasible from sub-daily weather data, but thresholds set on noon values cannot simply be reused, and most fire records lack a time of day. Hourly output should first be shown as a trend.</td></tr>
+<tr><td class="id">D6</td><td class="need">Long-term danger projections</td><td>Projections of how fire danger will change under combined climate and land-use scenarios, building on UKCP18, would support planning on the decadal timescales over which landscapes change.</td></tr>
+</tbody></table>
+<p class="rec">Recommendation: Complete the calibration of all indices, test fuel-specific and seasonal thresholds, agree warning
+tiers with the agencies that issue warnings, and develop scenario-based projections of future fire danger.</p>
+
+<h2><span class="n">6.</span>Research needs specific to the fire behaviour explorer</h2>
+<p class="caption">Table 3. Research needs specific to the fire behaviour explorer</p>
+<table class="t">
+<thead><tr><th>ID</th><th>Research need</th><th>What is missing and why it matters</th></tr></thead><tbody>
+<tr><td class="id">B1</td><td class="need">Validation against Scottish fires</td><td>The models have not been validated in Scotland. At Dava&ndash;Carrbridge, with the fire-day weather and summer live-fuel moisture from the GSI, the heather model spreads at only about 0.7 m/min, far too slowly to account for the 9,752 ha that burned. Validation against Dava, the 2026 Cairngorms fire, Galloway and well-documented smaller fires is the first priority.</td></tr>
+<tr><td class="id">B2</td><td class="need">Fuel models for Scottish vegetation</td><td>The FireInSite models are the most developed for UK conditions but have not been validated against Scottish fire data. Bracken, gorse, Molinia, felled and young forest, windthrow and peat-rich bog need checking or new models, informed by laboratory and field experiments.</td></tr>
+<tr><td class="id">B3</td><td class="need">Missing processes</td><td>Spotting (up to 750 m across firebreaks at Dava), crown fire in conifer plantations, smouldering in peat and organic soils, and suppression are not modelled. These are often what make Scottish fires hardest to control.</td></tr>
+<tr><td class="id">B4</td><td class="need">Firebreaks and fuel management</td><td>The explorer treats roads, tracks and rivers as breaks with a simple flame-length rule. There is little quantitative evidence on the effectiveness of firebreaks, muirburn mosaics, grazing and cutting under Scottish conditions; this is needed before the tool could inform land management.</td></tr>
+<tr><td class="id">B5</td><td class="need">Wind over complex terrain</td><td>A simple terrain adjustment is used. A physically based wind model would improve spread predictions in the hills, where many Scottish fires burn.</td></tr>
+<tr><td class="id">B6</td><td class="need">Climate scenarios and physics-based models</td><td>Projections use one high-emissions pathway (RCP8.5) on a 12 km grid with daily data. Other pathways, finer resolution and sub-daily extremes would show the range of plausible futures. In the longer term, physics-based models parameterised for Scottish vegetation would explain mechanisms and support simpler operational tools.</td></tr>
+</tbody></table>
+<p class="rec">Recommendation: Validate the fire behaviour models against Scottish fires as a near-term priority; commission laboratory
+and field experiments to parameterise fuel models for Scottish vegetation; and develop evidence on firebreak and fuel-management
+effectiveness, with physics-based modelling as a long-term research investment.</p>
+
+<h2><span class="n">7.</span>Priority recommendations</h2>
+<ol>
+<li><b>Fuel moisture.</b> Measure the moisture of key Scottish fuels through the year at a network of sites (C1).</li>
+<li><b>Fire records.</b> Create an open national wildfire record and a rapid post-fire assessment capability (C3).</li>
+<li><b>Fire behaviour validation.</b> Validate fire behaviour models against Scottish fires and experiments, beginning with existing empirical models (B1, B2).</li>
+<li><b>Danger calibration and verification.</b> Complete the calibration of the fire danger forecast and verify it through the 2027 season (D1&ndash;D3, C5).</li>
+<li><b>Fuel map.</b> Develop an open fuel map of Scotland linked to fuel models (C2).</li>
+<li><b>Fuel management evidence.</b> Quantify the effectiveness of firebreaks, muirburn mosaics, grazing and cutting (B4).</li>
+<li><b>Ownership and capability.</b> Assign a responsible agency and sustained funding for the tools and the expertise behind them (C5).</li>
+</ol>
+
+<h2><span class="n">8.</span>Caveats</h2>
+<ul>
+<li>Both tools are research prototypes. They are not operational and have not been validated for decision making.</li>
+<li>They are not a substitute for the Scottish Fire and Rescue Service, the Scottish Wildfire Forum, or trained fire behaviour judgement.</li>
+<li>The fire danger forecast rates conditions from weather. It does not predict where fires will start; most Scottish wildfires are started by people.</li>
+<li>Fire behaviour results are indicative only and can be badly wrong, particularly in summer and in fuels other than heather.</li>
+<li>Figures quoted here come from early calibration and testing, and will change as evidence grows. This document is a draft for comment.</li>
+</ul>
+
+<h2><span class="n">9.</span>About the tools</h2>
+<p>The fire danger forecast is at <a href="https://rorymiles.github.io/fire-danger-site/">rorymiles.github.io/fire-danger-site</a>
+and the fire behaviour explorer at <a href="https://rorymiles.github.io/fire-spread-site/">rorymiles.github.io/fire-spread-site</a>.
+Both are built on published science and open data, with their methods documented in full; the forecast's code is public, so others can
+check, reuse and improve it. New fuel measurements, fire records and weather sources can be added without starting again.</p>
+<p class="note">Methods: <a href="https://rorymiles.github.io/fire-danger-site/method.html">How the fire danger forecast works</a> ·
+<a href="https://rorymiles.github.io/fire-spread-site/method.html">How the fire behaviour explorer works</a></p>
+<p class="note">A printable version is available as a <a href="research_needs.pdf">PDF</a>. Contact and feedback: [to be added].</p>
+
+<h2><span class="n">10.</span>References</h2>
+<ul class="refs">
+<li>Davies GM et al. (2011). Winter desiccation and rapid changes in the live fuel moisture of <i>Calluna vulgaris</i>. <i>Plant Ecology and Diversity</i>.</li>
+<li>Hadden R (2026). <i>Wildfires in Scotland: research needs and policy issues.</i> SEPAL Fellowship report, draft for review. University of Edinburgh.</li>
+<li>Ivison K et al. (2025). Unprecedented UK heatwave harmonised drivers of fuel moisture creating extreme temperate wildfire risk. <i>Communications Earth and Environment</i>, 6.</li>
+<li>James Hutton Institute (2023). <i>Fire Danger Assessment of Scottish Habitat Types</i>. Project D5-2: Climate Change Impacts on Natural Capital.</li>
+<li>Jolly WM, Nemani R, Running SW (2005). A generalized, bioclimatic index to predict foliar phenology in response to climate. <i>Global Change Biology</i>, 11, 619&ndash;632.</li>
+<li>Little K et al. (2024). Landscape controls on fuel moisture variability in fire-prone heathland and peatland landscapes. <i>Fire Ecology</i>.</li>
+<li>Rothermel RC (1972). <i>A mathematical model for predicting fire spread in wildland fuels.</i> USDA Forest Service Research Paper INT-115.</li>
+<li>Scottish Government (2026). <i>Strategic Action Plan on Wildfires.</i> https://www.gov.scot/publications/strategic-action-plan-wildfires/</li>
+<li>Scottish Wildfire Forum (2025). <i>Integrated Fire Management Strategy</i>, version 3.</li>
+<li>Taylor AFS et al. (2021). <i>Fire Danger Rating System (FDRS) Report.</i> James Hutton Institute.</li>
+<li>Van Wagner CE (1987). <i>Development and structure of the Canadian Forest Fire Weather Index System.</i> Canadian Forestry Service, Forestry Technical Report 35.</li>
+</ul>
+
+<div class="runfoot"><span>08/12/26</span><span>DRAFT: NOT FOR OPERATIONAL USE</span><span>Research needs v0.2</span></div>
+</div>
+</body>
+</html>
