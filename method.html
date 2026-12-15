@@ -44,9 +44,9 @@ trained fire behaviour judgement, local knowledge and official guidance.</p>
 <p><b>In one paragraph.</b> When you select a potential ignition location, the tool works out how fast a surface fire would spread in every 50 m cell
 around it, from the fuel in that cell, the slope, the wind and the moisture of the fuel. It uses the Rothermel (1972) surface
 fire spread model, exactly as implemented in the US Forest Service <i>Behave</i> library, with published fuel models only.
-The fire then grows outwards from the ignition location by the quickest route between cells. The weather comes from five kinds of
-scenario: today's Met Office forecast, the worst days of recent years, an average summer day, and the worst days of
-UKCP18 climate projections for four 20-year periods from 1981 to 2080.</p>
+The fire then grows outwards from the ignition location by the quickest route between cells. The weather comes from six kinds of
+scenario: today's Met Office forecast, the worst days of recent years, the 90th-percentile day of recent years, the worst days of
+UKCP18 climate projections for four 20-year periods from 1981 to 2080, and the weather on the days two large Scottish fires started.</p>
 </div>
 
 <nav class="toc"><b>Contents</b>
@@ -184,11 +184,22 @@ the switch at the top of the scenario list changes it.</p>
 <tr><th>Scenario</th><th>Source</th><th>Which day</th></tr>
 <tr><td>Forecast</td><td>The SFDRS fire danger forecast, from the latest Met Office UKV 2 km run (03 or 15 UTC), averaged to 0.1&deg;; updated every day</td><td>Each of the next 5 days; the page opens on the day with the highest median heath spread rate</td></tr>
 <tr><td>Worst day, recent years</td><td>ERA5-Land (0.1&deg;), 2018&ndash;2025</td><td>For each cell, the day of the season on which UK heath would have spread fastest on flat ground</td></tr>
-<tr><td>Average summer day</td><td>ERA5-Land, June&ndash;August 2018&ndash;2025</td><td>Mean noon conditions</td></tr>
+<tr><td>90th-percentile day, recent years</td><td>ERA5-Land (0.1&deg;), 2018&ndash;2025</td><td>For each cell, the day of the season whose flat-ground heath spread was closest to the 90th percentile of that season's days, so spread was greater on one day in ten</td></tr>
+<tr><td>Dava&ndash;Carrbridge fire day</td><td>ERA5-Land (0.1&deg;), same cache and indices as the recent-years scenarios</td><td>28 June 2025, the day the fire started, the same for every cell</td></tr>
+<tr><td>Cairngorms fire day</td><td>ECMWF IFS forecast issued on 12 July 2026 (0.1&deg;) for 15 July; hourly weather and wind direction from the Met Office UKV 2 km</td><td>15 July 2026, the day the Ryvoan&ndash;Glenmore fire started. This is forecast weather, not a reanalysis, because the ERA5-Land record used here ends in 2025</td></tr>
 <tr><td>Worst day, 1981&ndash;2000 to 2061&ndash;2080</td><td>UKCP18 12 km climate projections, 12 members, bias-corrected (section 6)</td><td>The same rule as recent years, over 240 model-years per period</td></tr>
 </table>
 <p><b>The worst day</b> is chosen by the heath spread rate rather than by the ISI alone, so that dead fuel moisture, live fuel moisture
 and wind are weighed together as the fire model sees them. Ties and days with no spread are broken by the ISI.</p>
+<p><b>The 90th-percentile day</b> replaces an earlier "average summer day". Mean conditions are cool, damp and calm, and the average June&ndash;August day hardly
+ever lets a fire spread, so it said little. The 90th-percentile day is a real day at each cell, chosen with the same heath spread rate as the worst day,
+so it shows what an ordinarily bad day does rather than the single worst one. In the growing season the model still gives slow spread on this day,
+because the GSI holds live fuel wet (section 7).</p>
+<p><b>The two fire days</b> show the weather on the day each fire started, not the weather over the whole fire. Dava&ndash;Carrbridge burned about
+9,700 ha over several days from 28 June 2025; the Cairngorms fire started near Ryvoan Bothy on 15 July 2026 and had affected about 25 km&sup2; by 27 July.
+On both days the GSI puts live fuel moisture above 120 %, so UK heath spreads at about 0.2&ndash;1 m/min in the model, far less than the fires did.
+They are included so that this shortfall can be seen directly, not as validated reconstructions. Place the ignition location in the burnt area and read
+the result with that in mind. Under "show the science", set Live moisture to a fixed value to test a drier live fuel.</p>
 <p><b>The forecast.</b> After each daily SFDRS run the forecast computer publishes a feed for this tool: for each 0.1&deg; cell, the mean
 of the 5&nbsp;&times;&nbsp;5 UKV 2 km cells it holds, the noon temperature, humidity and wind, and the FFMC, ISI and GSI of that run. The
 hourly cycle is the UKV 3-hourly temperature, dew point, wind and rain interpolated to hours; the wind direction comes from the
