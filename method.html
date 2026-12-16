@@ -3,50 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Method: Fire Spread Explorer (Scotland)</title>
+<title>How the Fire Spread Explorer works</title>
 <style>
-:root{--bg:#f6f3ee;--panel:#fffdf9;--ink:#2a2420;--muted:#776c63;--line:#e4dcd2;--accent:#d9480f}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:860px;margin:0 auto;padding:28px 22px 60px;background:var(--panel);min-height:100vh;box-shadow:0 1px 2px rgba(60,40,20,.08)}
-h1{font-size:28px;margin:0 0 4px}
-h2{font-size:21px;margin:36px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
-h3{font-size:17px;margin:22px 0 6px}
-p,li{max-width:76ch}
-.lead{color:var(--muted);margin-top:0}
-a{color:var(--accent)}
-nav.top{font-size:14px;margin-bottom:18px}
-nav.toc{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 18px;font-size:15px}
-nav.toc ol{margin:6px 0;padding-left:20px}
-table{border-collapse:collapse;margin:10px 0 16px;font-size:14px;width:100%}
-th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-th{background:var(--bg);font-weight:600}
-.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:17px;background:var(--bg);border-left:3px solid var(--accent);
-    padding:8px 14px;margin:10px 0;overflow-x:auto;white-space:nowrap}
-.note{font-size:14px;color:var(--muted)}
-.refs li{margin-bottom:6px;font-size:15px}
-.box{border:1px solid var(--line);border-radius:8px;padding:10px 16px;background:#fff}
+html{background:#e8e8e8}
+body{margin:0;color:#000;font:15px/1.45 Arial,Helvetica,sans-serif}
+.page{max-width:820px;margin:24px auto;background:#fff;padding:0 56px 34px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.runhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #000;padding:20px 0 8px;margin-bottom:40px;font-size:14px}
+.runhead img{height:38px;width:auto}
+.runfoot{display:flex;justify-content:space-between;border-top:1px solid #000;margin-top:40px;padding-top:6px;font-size:12px}
+h1{font-size:31px;line-height:1.2;margin:0 0 22px;font-weight:700}
+.versions{margin:0 0 26px;line-height:1.5}
+.summary{border:1px solid #808080;background:#f2f2f2;padding:10px 16px 4px;margin:0 0 24px;font-size:14px}
+.summary h2{font-size:19px;margin:0 0 8px;border:0;padding:0}
+h2{font-size:21px;margin:30px 0 10px;font-weight:700}
+h2 .n{display:inline-block;min-width:44px}
+h3{font-size:16px;margin:20px 0 6px;font-weight:700}
+h3 .n{display:inline-block;min-width:44px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:26px}
+li{margin-bottom:5px}
+.caption{font-weight:700;font-size:14px;margin:16px 0 4px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:0 0 14px}
+table.t th,table.t td{border:1px solid #000;padding:5px 7px;vertical-align:top;text-align:left}
+table.t th{background:#e7e6e6;font-weight:700}
+table.t td.id{width:44px;font-weight:700;text-align:center}
+table.t td.need{width:28%;font-weight:700}
+.note{font-size:14px}
+.rec{border-left:4px solid #808080;background:#f7f7f7;padding:6px 12px;margin:4px 0 16px;font-weight:700}
+ul.refs,ol.refs{list-style:none;padding-left:0;font-size:14px}ul.refs li{padding-left:24px;text-indent:-24px}
+
+a{color:#0563c1}
+@media (max-width:700px){.page{margin:0;padding:0 16px 24px;box-shadow:none}.runhead img{height:28px}h1{font-size:25px}table.t td.need{width:auto}}
+@media print{
+  html{background:#fff}
+  .page{margin:0;padding:0;box-shadow:none;max-width:none}
+  @page{size:A4;margin:28mm 18mm 20mm}
+  .runhead{position:fixed;top:-20mm;left:0;right:0;margin:0;padding:0 0 6px}
+  .runfoot{position:fixed;bottom:-12mm;left:0;right:0;margin:0}
+  h2,h3,.caption{break-after:avoid}
+  tr,.rec{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:17px;background:#f7f7f7;border-left:4px solid #808080;padding:8px 14px;margin:10px 0 14px;overflow-x:auto;white-space:nowrap}
+.warn{border:1px solid #808080;background:#f2f2f2;padding:10px 16px 2px;margin:0 0 16px;font-size:14px}
+.warn p{margin:0 0 8px}
+nav.toc{border:1px solid #808080;background:#f7f7f7;padding:10px 16px 4px;margin:0 0 8px;font-size:14px}
+nav.toc ol{margin:6px 0 8px;padding-left:22px}
+nav.toc li{margin-bottom:2px}
+.crumbs{font-size:14px;margin:-24px 0 22px}
+ol.refs{font-size:14px;padding-left:26px}
+@media print{.crumbs{display:none}}
 </style>
 </head>
 <body>
-<main>
-<nav class="top"><a href="./">&larr; Back to the Fire Spread Explorer</a> · <a href="research.html">Research needs</a></nav>
-<h1>How the Fire Spread Explorer works</h1>
-<p class="lead">Method, data and climate sources. Research prototype from the University of Edinburgh (SEPAL project); not for operational use.</p>
+<div class="page">
+<div class="runhead"><span>Wildfire fire behaviour explorer: how it works</span><span>Research prototype: not for operational use</span></div>
 
-<div class="box" style="border-color:#ffc078;border-left:4px solid #e8590c;background:#fff4e6;margin-bottom:14px">
+<div class="crumbs"><a href="./">&larr; Back to the Fire Spread Explorer</a> · <a href="research.html">Research needs</a></div>
+<h1>How the Fire Spread Explorer works</h1>
+<div class="versions">Fire behaviour explorer: method, data and climate sources<br>Research prototype, University of Edinburgh (SEPAL project)<br>Not for operational use</div>
+
+<div class="warn">
 <p><b>Important: unvalidated, indicative only.</b> The models in this tool have not been validated against Scottish fires, and the
-one test so far (the 2025 Dava fire, section 7) shows they can be badly wrong. Every rate of spread, area, flame length and intensity
+first comparison with a real fire (the Cairngorms fire day, sections 5 and 7) shows they can be badly wrong. Every rate of spread, area, flame length and intensity
 it shows is indicative only. Do not use it to make operational, safety or land management decisions; use it with caution, alongside
 trained fire behaviour judgement, local knowledge and official guidance.</p>
 </div>
-<div class="box">
+<div class="summary">
 <p><b>In one paragraph.</b> When you select a potential ignition location, the tool works out how fast a surface fire would spread in every 50 m cell
 around it, from the fuel in that cell, the slope, the wind and the moisture of the fuel. It uses the Rothermel (1972) surface
 fire spread model, exactly as implemented in the US Forest Service <i>Behave</i> library, with published fuel models only.
-The fire then grows outwards from the ignition location by the quickest route between cells. The weather comes from six kinds of
+The fire then grows outwards from the ignition location by the quickest route between cells. The weather comes from five kinds of
 scenario: today's Met Office forecast, the worst days of recent years, the 90th-percentile day of recent years, the worst days of
-UKCP18 climate projections for four 20-year periods from 1981 to 2080, and the weather on the days two large Scottish fires started.</p>
+UKCP18 climate projections for four 20-year periods from 1981 to 2080, and the forecast weather on the day a large Scottish fire started.</p>
 </div>
 
 <nav class="toc"><b>Contents</b>
@@ -63,7 +94,7 @@ UKCP18 climate projections for four 20-year periods from 1981 to 2080, and the w
 <li><a href="#refs">References</a></li>
 </ol></nav>
 
-<h2 id="point">1. Fire behaviour at a point</h2>
+<h2 id="point"><span class="n">1.</span>Fire behaviour at a point</h2>
 <h3>Rate of spread</h3>
 <p>The head-fire rate of spread is Rothermel's (1972) surface fire model:</p>
 <div class="eq">R = I<sub>R</sub> &xi; (1 + &phi;<sub>w</sub> + &phi;<sub>s</sub>) / (&rho;<sub>b</sub> &epsilon; Q<sub>ig</sub>)</div>
@@ -115,7 +146,7 @@ fireline intensity, flame length and fuel consumed at the ignition location hour
 the run; and the share of the burnt area in each flame-length class (using the head-fire flame length of each burnt cell). The numbers
 can be downloaded as a CSV file. Like everything in the tool, they are indicative only.</p>
 
-<h2 id="fuels">2. Fuels and land cover</h2>
+<h2 id="fuels"><span class="n">2.</span>Fuels and land cover</h2>
 <p>Only published fuel models are used; nothing is calibrated to Scottish fires.</p>
 <ul>
 <li><b>FireInSite UK fuel models</b> (<a href="https://www.fireinsite.org/fuelModels" target="_blank" rel="noopener">fireinsite.org/fuelModels</a>):
@@ -126,7 +157,7 @@ default fuel for heath and bog, and the reference fuel used to rank weather days
 </ul>
 <p><b>Land cover.</b> Each 50 m cell takes the most common class of the 25 cells of the NatureScot Scotland Habitat and Land Cover Map 2024
 (EUNIS level 2, 10 m) inside it. Each EUNIS class is given a fuel model:</p>
-<table>
+<table class="t">
 <tr><th>EUNIS class</th><th>Fuel model</th></tr>
 <tr><td>S4 temperate shrub heathland; Q1 raised and blanket bogs</td><td>UK heath (UKHEATH)</td></tr>
 <tr><td>S2 arctic, alpine and subalpine scrub</td><td>Mixed heath, low herb</td></tr>
@@ -145,7 +176,7 @@ every class can be given a different fuel, and fuel can be painted onto the map.
 <p><b>Changing the fuel.</b> The fuel load control multiplies every fuel load (dead and live) by a factor (for example &times;2 or &times;0.5).
 By default the bed depth is unchanged, so more fuel makes a denser bed; an option scales the depth with the load instead.</p>
 
-<h2 id="moisture">3. Fuel moisture</h2>
+<h2 id="moisture"><span class="n">3.</span>Fuel moisture</h2>
 <p><b>Dead fuel.</b> The 1-hour fuel moisture comes from the Fine Fuel Moisture Code of the Canadian Fire Weather Index System
 (Van Wagner 1987), so the fire follows the same fire danger rating as the SFDRS forecast:</p>
 <div class="eq">m = 147.2 (101 &minus; FFMC) / (59.5 + FFMC)&nbsp;&nbsp;(%)</div>
@@ -161,7 +192,7 @@ every hour. Fine fuel moisture follows the hourly FFMC of Van Wagner (1977) (as 
 from the value that makes it equal the day's FFMC at 12:00 UTC. Wind speed scales with the hourly wind and the direction follows the
 hourly wind. Live fuel moisture is held for the day.</p>
 
-<h2 id="landscape">4. Spread across the landscape</h2>
+<h2 id="landscape"><span class="n">4.</span>Spread across the landscape</h2>
 <p>The landscape is a grid of 50 m cells (British National Grid). The fire spreads from the ignition location by minimum travel time
 (Finney 2002, the method of FlamMap): each cell's arrival time is the quickest route from the ignition location, where crossing from one
 cell to the next takes the distance divided by the spread rate in that direction (section 1). Sixteen directions are used
@@ -175,17 +206,16 @@ each with a width (the OSM width tag, or a typical width for its type, from 1.5 
 when 1.5 times the flame length reaching it is wider than the break. The flame length on the flank of the fire is scaled from the
 head-fire value by Byram's relation (flame length &prop; intensity<sup>0.46</sup>). Breaks can be set to always hold.</p>
 
-<h2 id="scenarios">5. Weather scenarios</h2>
+<h2 id="scenarios"><span class="n">5.</span>Weather scenarios</h2>
 <p>Every scenario is a set of daily weather values (noon temperature, humidity and wind, FFMC, ISI and GSI) on a grid, and the tool
 uses the cell nearest the ignition location. Two fire seasons are used throughout: the <b>dormant season</b> (October to April) with live fuel at
 its minimum, and the <b>growing season</b> (May to September) with live fuel from the GSI. The page starts on the season of today's date;
 the switch at the top of the scenario list changes it.</p>
-<table>
+<table class="t">
 <tr><th>Scenario</th><th>Source</th><th>Which day</th></tr>
 <tr><td>Forecast</td><td>The SFDRS fire danger forecast, from the latest Met Office UKV 2 km run (03 or 15 UTC), averaged to 0.1&deg;; updated every day</td><td>Each of the next 5 days; the page opens on the day with the highest median heath spread rate</td></tr>
 <tr><td>Worst day, recent years</td><td>ERA5-Land (0.1&deg;), 2018&ndash;2025</td><td>For each cell, the day of the season on which UK heath would have spread fastest on flat ground</td></tr>
 <tr><td>90th-percentile day, recent years</td><td>ERA5-Land (0.1&deg;), 2018&ndash;2025</td><td>For each cell, the day of the season whose flat-ground heath spread was closest to the 90th percentile of that season's days, so spread was greater on one day in ten</td></tr>
-<tr><td>Dava&ndash;Carrbridge fire day</td><td>ERA5-Land (0.1&deg;), same cache and indices as the recent-years scenarios</td><td>28 June 2025, the day the fire started, the same for every cell</td></tr>
 <tr><td>Cairngorms fire day</td><td>ECMWF IFS forecast issued on 12 July 2026 (0.1&deg;) for 15 July; hourly weather and wind direction from the Met Office UKV 2 km</td><td>15 July 2026, the day the Ryvoan&ndash;Glenmore fire started. This is forecast weather, not a reanalysis, because the ERA5-Land record used here ends in 2025</td></tr>
 <tr><td>Worst day, 1981&ndash;2000 to 2061&ndash;2080</td><td>UKCP18 12 km climate projections, 12 members, bias-corrected (section 6)</td><td>The same rule as recent years, over 240 model-years per period</td></tr>
 </table>
@@ -195,10 +225,9 @@ and wind are weighed together as the fire model sees them. Ties and days with no
 ever lets a fire spread, so it said little. The 90th-percentile day is a real day at each cell, chosen with the same heath spread rate as the worst day,
 so it shows what an ordinarily bad day does rather than the single worst one. In the growing season the model still gives slow spread on this day,
 because the GSI holds live fuel wet (section 7).</p>
-<p><b>The two fire days</b> show the weather on the day each fire started, not the weather over the whole fire. Dava&ndash;Carrbridge burned about
-9,700 ha over several days from 28 June 2025; the Cairngorms fire started near Ryvoan Bothy on 15 July 2026 and had affected about 25 km&sup2; by 27 July.
-On both days the GSI puts live fuel moisture above 120 %, so UK heath spreads at about 0.2&ndash;1 m/min in the model, far less than the fires did.
-They are included so that this shortfall can be seen directly, not as validated reconstructions. Place the ignition location in the burnt area and read
+<p><b>The Cairngorms fire day</b> shows the weather forecast for the day the fire started, not the weather over the whole fire. The fire started near Ryvoan Bothy on 15 July 2026 and had affected about 25 km&sup2; by 27 July.
+On this day the GSI puts live fuel moisture above 120 %, so UK heath spreads at about 0.2&ndash;1 m/min in the model, far less than the fire did.
+It is included so that this shortfall can be seen directly, not as a validated reconstruction. Place the ignition location in the burnt area and read
 the result with that in mind. Under "show the science", set Live moisture to a fixed value to test a drier live fuel.</p>
 <p><b>The forecast.</b> After each daily SFDRS run the forecast computer publishes a feed for this tool: for each 0.1&deg; cell, the mean
 of the 5&nbsp;&times;&nbsp;5 UKV 2 km cells it holds, the noon temperature, humidity and wind, and the FFMC, ISI and GSI of that run. The
@@ -208,13 +237,13 @@ hourly cycle. The page reads the feed when it opens.</p>
 <p><b>Recent years.</b> FFMC and GSI are calculated from ERA5-Land daily values, starting each season on 1 April at FFMC 85. The
 stored record starts in April, so the recent dormant-season day is an April day. The hourly cycle is ERA5 (0.25&deg;) for that day.</p>
 
-<h2 id="climate">6. Climate projections</h2>
+<h2 id="climate"><span class="n">6.</span>Climate projections</h2>
 <h3>Source</h3>
 <p>The climate scenarios use the <b>UKCP18 regional projections</b> on a 12 km grid (Met Office Hadley Centre 2018), driven by the
 high-emissions <b>RCP8.5</b> pathway. All 12 ensemble members (01, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13 and 15) are used, with daily
 mean, maximum and minimum temperature, relative humidity, 10 m wind speed and precipitation. The model uses a 360-day year, and
 UKCP18 years run from December to November.</p>
-<table>
+<table class="t">
 <tr><th>Period</th><th>Model years per period</th><th>Use</th></tr>
 <tr><td>1981&ndash;2000</td><td>12 members &times; 20 years = 240</td><td>Baseline (model past climate)</td></tr>
 <tr><td>2021&ndash;2040</td><td>240</td><td>Near future</td></tr>
@@ -228,7 +257,7 @@ UKCP18 years run from December to November.</p>
 <b>quantile delta mapping</b> (QDM; Cannon et al. 2015), using 1991&ndash;2000 as the calibration years. QDM keeps the model's own change at
 every quantile, so if the hottest days warm by 3 &deg;C in the model they warm by 3 &deg;C after correction. The model has daily values only,
 while the FFMC needs noon values, so the mapping goes straight from the daily model variable to the ERA5-Land noon value:</p>
-<table>
+<table class="t">
 <tr><th>Needed for</th><th>UKCP18 daily variable</th><th>Corrected to (ERA5-Land)</th><th>QDM type</th></tr>
 <tr><td>FFMC temperature</td><td>maximum temperature</td><td>temperature at 12 UTC</td><td>additive</td></tr>
 <tr><td>FFMC humidity</td><td>relative humidity at the daily maximum temperature</td><td>humidity at 12 UTC</td><td>additive</td></tr>
@@ -252,24 +281,22 @@ of the same season at the same place; the wind direction can also be set by hand
 events than the recent worst day; compare climate periods with each other (and with the 1981&ndash;2000 baseline) rather than with the
 recent-years card. RCP8.5 is a high-emissions pathway.</p>
 
-<h2 id="checks">7. Checks</h2>
+<h2 id="checks"><span class="n">7.</span>Checks</h2>
 <ul>
 <li>The spread engine gives the same rate of spread, flame length and intensity as the US Forest Service Behave library for 45 test
 cases covering nine standard fuel models with wind and slope.</li>
 <li>Spread with hour-by-hour weather reproduces the constant-weather spread exactly when the weather is held constant.</li>
-<li>At the 2025 Dava&ndash;Carrbridge fire, the land cover gives 95 % heath and bog fuel inside the mapped perimeter. With the fire-day
-weather and summer live fuel moisture from the GSI (about 130 %), UK heath spreads at only 0.7 m/min, far too slowly to explain the
-9,700 ha that burned. Summer live fuel moisture is the largest open question in the method and is being checked against UK measurements.</li>
+<li>No test against an observed Scottish fire has been completed. On the Cairngorms fire day (section 5) the model spreads far more slowly than the fire did. The fuel models and fire processes that are missing, and summer live fuel moisture, are the largest open questions in the method.</li>
 </ul>
 
-<h2 id="limits">8. Limits and what is not modelled</h2>
+<h2 id="limits"><span class="n">8.</span>Limits and what is not modelled</h2>
 <p><b>The models are not validated.</b> Results are indicative only and should be used with caution (see the note at the top of this page).</p>
 <p>Spotting, crown fire, fire suppression, burn-out and smouldering (including peat), changes of live fuel moisture within a day,
 and the effect of the fire on the wind. Fuel within a 50 m cell is treated as uniform. The results are indicative and are not a
 substitute for fire behaviour judgement on the ground.</p>
 
-<h2 id="data">9. Data sources and licences</h2>
-<table>
+<h2 id="data"><span class="n">9.</span>Data sources and licences</h2>
+<table class="t">
 <tr><th>Data</th><th>Source</th><th>Licence</th></tr>
 <tr><td>Land cover</td><td>Scotland Habitat and Land Cover Map 2024, EUNIS level 2 (Space Intelligence in partnership with NatureScot)</td><td>Open Government Licence v3.0. Contains NatureScot information.</td></tr>
 <tr><td>Terrain</td><td>OS Terrain 50</td><td>Open Government Licence v3.0. Contains OS data &copy; Crown copyright and database right.</td></tr>
@@ -280,7 +307,7 @@ substitute for fire behaviour judgement on the ground.</p>
 <tr><td>Fuel models</td><td>FireInSite UK fuel models; Minsavage-Davis &amp; Davies (2022) as modified by Belcher et al. (2025)</td><td>Published parameters</td></tr>
 </table>
 
-<h2 id="refs">10. References</h2>
+<h2 id="refs"><span class="n">10.</span>References</h2>
 <ol class="refs">
 <li>Albini FA (1976) <i>Estimating wildfire behavior and effects.</i> USDA Forest Service General Technical Report INT-30.</li>
 <li>Albini FA, Baughman RG (1979) <i>Estimating windspeeds for predicting wildland fire behavior.</i> USDA Forest Service Research Paper INT-221.</li>
@@ -306,6 +333,8 @@ substitute for fire behaviour judgement on the ground.</p>
 <li>Van Wagner CE (1987) <i>Development and structure of the Canadian Forest Fire Weather Index System.</i> Canadian Forestry Service Forestry Technical Report 35.</li>
 </ol>
 <p class="note">The full titles of the two UK heath model papers (Minsavage-Davis &amp; Davies 2022; Belcher et al. 2025) are to be added.</p>
-</main>
+
+<div class="runfoot"><span>14/12/26</span><span>RESEARCH PROTOTYPE: NOT FOR OPERATIONAL USE</span><span>Fire behaviour explorer method</span></div>
+</div>
 </body>
 </html>
